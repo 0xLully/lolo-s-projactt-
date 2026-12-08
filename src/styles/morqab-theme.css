@@ -1,0 +1,19 @@
+:root {
+  --morqab-canvas: #080B10;
+  --morqab-surface: #0D121A;
+  --morqab-border: #1A212D;
+  --morqab-accent-petrol: #0F4C5C;
+  --morqab-signal-emerald: #10B981;
+  --morqab-alert-crimson: #E11D48;
+  --morqab-alert-amber: #D97706;
+}
+
+.morqab-accordion-panel {
+  transition: max-height 220ms ease, opacity 220ms ease;
+}
+
+/* Hide embedded translation frame bar if injected */
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.goog-te-banner-frame {
+  display: none !important;
+}

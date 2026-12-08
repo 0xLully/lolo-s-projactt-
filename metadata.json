@@ -1,0 +1,6 @@
+{
+  "name": "مُرقاب | Morqab — Proactive Zero-Day IoT IDS",
+  "description": "Interactive prototype for a Proactive Zero-Day IoT Intrusion Detection System powered by Dual-Quantized ASAE-DNN and sub-100ms LIME Explainable AI on edge hardware.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

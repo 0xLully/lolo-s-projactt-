@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "./styles/morqab-theme.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html[lang="en"] {
+    font-size: 14px;
+  }
+
+  html[lang="en"] body {
+    font-family: "DM Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.5;
+  }
+
+  html[lang="ar"] {
+    font-size: 15px;
+  }
+
+  html[lang="ar"] body {
+    font-family: "IBM Plex Sans Arabic", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.55;
+  }
+
+  /* Prevent artificial letter-spacing from breaking connected Arabic script */
+  html[lang="ar"] *:not(.font-mono):not([dir="ltr"]) {
+    letter-spacing: 0 !important;
+  }
+
+  html[lang="ar"] .font-mono {
+    font-size: 0.78rem;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dark body {
+    background-color: #080B10;
+    background-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* OpenStreetMap Tactical Canvas (Clean unfiltered light mode, engineered dark-mode invert filter) */
+.merqab-leaflet-map {
+  font-family: inherit;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+}
+
+.merqab-leaflet-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+  background: #EEF2F6;
+}
+
+.dark .merqab-leaflet-map .leaflet-container {
+  background: #080B10;
+}
+
+.dark .merqab-leaflet-map .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(86%) contrast(108%) saturate(18%);
+}
+
+.merqab-leaflet-map img.leaflet-tile,
+.merqab-leaflet-map .leaflet-tile-pane img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.merqab-leaflet-map .leaflet-div-icon {
+  background: transparent;
+  border: none;
+}
+
+.merqab-leaflet-map .leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #475569 !important;
+  padding: 2px 6px !important;
+}
+
+.dark .merqab-leaflet-map .leaflet-control-attribution {
+  background: rgba(8, 11, 16, 0.9) !important;
+  color: #7D8590 !important;
+}
+
+.merqab-leaflet-map .leaflet-control-attribution a {
+  color: inherit !important;
+}
+
+/* Hover / Click Radar Tooltips */
+.merqab-leaflet-map .morqab-radar-tooltip {
+  background: #FFFFFF;
+  border: 1px solid #D0D7DE;
+  color: #1F2328;
+  border-radius: 4px;
+  padding: 7px 10px;
+  box-shadow: none;
+}
+
+.dark .merqab-leaflet-map .morqab-radar-tooltip {
+  background: #0D121A;
+  border: 1px solid #1A212D;
+  color: #E6EDF3;
+  box-shadow: none;
+}
+
+.merqab-leaflet-map .morqab-radar-tooltip::before {
+  border-top-color: #FFFFFF;
+}
+
+.dark .merqab-leaflet-map .morqab-radar-tooltip::before {
+  border-top-color: #0D121A;
+}
+
+/* Calm Emerald & Crimson Threat Radar Pulse */
+@keyframes morqabSafeRadar {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes morqabThreatRadar {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.95;
+  }
+  70% {
+    transform: scale(2.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes morqabThreatShockwave {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.1);
+    opacity: 0;
+  }
+}
+
+.morqab-radar-pulse-safe {
+  animation: morqabSafeRadar 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.morqab-radar-pulse-threat {
+  animation: morqabThreatRadar 1.25s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.morqab-radar-shockwave {
+  animation: morqabThreatShockwave 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.merqab-leaflet-map .leaflet-labels-pane {
+  pointer-events: none;
+}
